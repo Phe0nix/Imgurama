@@ -5,19 +5,95 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta http-equiv="X-UA-Compatible" content="ie=edge">
     <meta name="author" content="Pranab">
-    <title>Zeotap Challenge</title>
+    <title>Imgurama Gallery</title>
+    <meta name="description" content="Modern Imgur gallery explorer for images, gifs, and videos.">
+    <link rel="preconnect" href="https://api.imgur.com">
     <link rel="stylesheet" href="assets/index.css" type="text/css"/>
 </head>
 <body>
-    <div class="main">
-        <h3>Imgur Gallery</h3>
-        <div class="main-content">
-            <div class="demo demo1"></div>
-            <div class="demo demo2"></div>
-            <div class="demo demo3"></div>
-            <div class="demo demo4"></div>
+    <div class="app-shell">
+        <header class="hero">
+            <p class="hero-kicker">Live Media Explorer</p>
+            <h1>Imgurama</h1>
+            <p class="hero-subtitle">Discover trending images, gifs, and short videos from Imgur with modern filters.</p>
+        </header>
+
+        <section class="control-panel" aria-label="Gallery controls">
+            <form id="filters" class="filters">
+                <label>
+                    Section
+                    <select name="section">
+                        <option value="hot" selected>Hot</option>
+                        <option value="top">Top</option>
+                        <option value="user">User</option>
+                    </select>
+                </label>
+
+                <label>
+                    Sort
+                    <select name="sort">
+                        <option value="viral" selected>Viral</option>
+                        <option value="top">Top</option>
+                        <option value="time">Time</option>
+                        <option value="rising">Rising</option>
+                    </select>
+                </label>
+
+                <label>
+                    Window
+                    <select name="window">
+                        <option value="day" selected>Day</option>
+                        <option value="week">Week</option>
+                        <option value="month">Month</option>
+                        <option value="year">Year</option>
+                        <option value="all">All</option>
+                    </select>
+                </label>
+
+                <label>
+                    Media
+                    <select name="mediaType">
+                        <option value="all" selected>All</option>
+                        <option value="image">Image</option>
+                        <option value="gif">GIF</option>
+                        <option value="video">Video</option>
+                    </select>
+                </label>
+
+                <button type="submit" class="btn btn-primary">Apply Filters</button>
+            </form>
+        </section>
+
+        <div class="status-row">
+            <p id="statusText" role="status" aria-live="polite">Preparing gallery...</p>
+            <button id="refreshBtn" class="btn" type="button">Refresh</button>
         </div>
+
+        <main>
+            <div id="gallery" class="gallery" aria-label="Imgur gallery"></div>
+            <div class="actions">
+                <button id="loadMoreBtn" class="btn btn-primary" type="button">Load More</button>
+            </div>
+        </main>
+
+        <dialog id="previewModal" class="preview-modal">
+            <button id="closePreview" class="preview-close" type="button" aria-label="Close preview">Close</button>
+            <div id="previewContent" class="preview-content"></div>
+        </dialog>
+        
+        <div id="errorBanner" class="error-banner" hidden></div>
     </div>
-    <script src="assets/index.js"></script>
+
+    <template id="galleryCardTemplate">
+        <article class="card">
+            <button class="card-media" type="button"></button>
+            <div class="card-meta">
+                <h2 class="card-title"></h2>
+                <p class="card-subtitle"></p>
+            </div>
+        </article>
+    </template>
+
+    <script src="assets/index.js" defer></script>
 </body>
 </html>
